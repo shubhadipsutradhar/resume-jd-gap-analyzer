@@ -4,7 +4,7 @@ body{margin:0;background:#f6f8f7;color:#172e32;font:16px/1.5 "Segoe UI",system-u
 header{background:white;border-bottom:1px solid #dde5e2}
 .bar,.intro,.meta,.actions,.brand,.private,button,section>label,.icon{display:flex;align-items:center;gap:10px}
 .bar,.intro,.meta{justify-content:space-between}
-.bar{height:74px}
+.bar{min-height:74px}
 .brand{font-size:24px;letter-spacing:-1px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .brand svg{width:36px;height:36px;stroke:none}
@@ -13,7 +13,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.045em;line-height:1.2;margin-bottom:10px}
 p,small,.meta,input::placeholder,textarea::placeholder{color:#607175;font-weight:400}
-button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #ccd8d5;border-radius:9px;padding:11px 14px}
+button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #788986;border-radius:9px;padding:11px 14px}
 button{cursor:pointer;justify-content:center;white-space:nowrap;font-size:15px;font-weight:600;color:#10685a;padding-inline:19px}
 button:hover{background:#e7f3ef}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -21,11 +21,13 @@ section,.actions{background:white;border:1px solid #dbe4e1;border-radius:16px;pa
 section>label,h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-bottom:16px}
 .icon{background:#dff3ec;color:#126956;border-radius:10px;padding:9px}
 .job{background:#fff0db;color:#99531b}
-textarea,input{width:100%;display:block;font-size:15px}
+textarea,input{width:100%;display:block;font-size:16px}
+#keywords{overflow-wrap:anywhere}
+button:disabled{background:#596969;cursor:default}
 textarea{height:clamp(220px,30vh,370px);resize:vertical;line-height:1.65}
 .meta{font-size:13px;margin-top:10px}
 .actions{align-items:end;margin-top:22px;gap:16px}
-.actions label{flex:1;font-size:14px;font-weight:600}
+.actions label{min-width:0;flex:1;font-size:14px;font-weight:600}
 input{margin-top:7px}
 .primary{background:#10685a;color:white;border-color:transparent}
 .primary:hover{background:#084e44}
@@ -55,4 +57,6 @@ section,.actions{padding:16px}
 .brand{font-size:20px}
 .actions button{flex:1;padding-inline:8px}
 textarea{height:180px}
+.meta,.bar{flex-wrap:wrap}
+.bar{padding-block:10px}
 }

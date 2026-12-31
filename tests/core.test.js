@@ -42,3 +42,19 @@ test('email uses only shared skills', () => {
   assert.doesNotMatch(email,/Git/)
 })
 
+test('ignore inline comments on LaTeX content lines', () => {
+  const jd = '\\section{Skills}\nSQL % Java\nPython'
+  assert.deepEqual(extractSkills(jd), ['SQL', 'Python'])
+  assert.equal(analyze('SQL Python', jd).score, 100)
+})
+test('escaped percentage keeps visible text until the next comment', () => {
+  assert.deepEqual(extractSkills('\\item 30\\% improvement in SQL % Git'), ['SQL'])
+})
+test('plain text percentages preserve the rest of a line', () => {
+  assert.deepEqual(extractSkills('50% SQL, 50% Python'), ['SQL','Python'])
+})
+test('email formatting preserves company text and normalizes newlines', () => {
+  const email = draftEmail('Cloud\nEngineer','How Could we Labs',[])
+  assert.equal(email.split('How Could we Labs').length, 3)
+  assert.ok(email.includes('the Cloud Engineer position at How Could we Labs.\n\nCould we'))
+})

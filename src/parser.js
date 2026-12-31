@@ -11,11 +11,10 @@ const terms = [...labels.keys()].sort((a,b) => b.length-a.length)
 const pattern = new RegExp('(?<![a-z0-9_+#])('+terms+')(?![a-z0-9_+#])','g')
 
 export function stripLatex(text) {
-  if (!/\\(?:[a-zA-Z]+|[%&#_{}\\])/.test(text)) return text
-  return text.replace(/^([^%\n]*\\[a-zA-Z]+[^%\n]*)%.*$/gm, (line, prefix) =>
-      prefix.endsWith('\\') || /\d$/.test(prefix) ? line : prefix)
-    .replace(/^\s*%.*$/gm, '')
-    .replace(/\\(?:begin|end|documentclass|usepackage|url|href|label)(?:\[[^\]]*\])?\{[^{}]*\}/g,' ')
+  if (!/\\(?:[a-zA-Z]+\*?(?:\[|{|\s|$)|[%&#_{}\\])/.test(text)) return text
+  // Consume escaped pairs before interpreting a percent sign as a comment.
+  return text.replace(/\\[^\r\n]|%[^\r\n]*/g, part => part.startsWith('%') ? '' : part)
+    .replace(/\\(?:begin|end|documentclass|usepackage|url|href|label)\s*(?:\[[^\]]*\])?\{[^{}]*\}/g,' ')
     .replace(/\\([%&#_])/g,'$1')
     .replace(/\\\\|\\[a-zA-Z]+\*?(?:\[[^\]]*\])?|[{}~]/g,' ')
 }
@@ -37,4 +36,3 @@ export function skillMentions(text) {
 export function extractSkills(text) {
   return [...new Set(skillMentions(text))]
 }
-
