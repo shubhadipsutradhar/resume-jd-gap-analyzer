@@ -4,7 +4,7 @@ For the GeeksforGeeks x OpenAI Build with Codex 1-Month Challenge. This browser-
 
 ## Repository map
 
-- README.md identifies the project.
+- README.md covers setup, scoring, tests, and the project lifecycle.
 - AGENTS.md gives contributor instructions.
 - docs/plan.md defines MVP behavior, public functions and tests.
 - index.html and styles.css provide the interface and presentation.
@@ -33,3 +33,12 @@ Use ES modules and node:assert/strict. No packages are required for the tests. C
 - Describe missing skills as absent from the text. Never invent qualifications or automatically send outreach.
 - Update docs/plan.md and the relevant tests when changing a public contract.
 
+## Lessons from development and review
+
+- Keep DOM, focus, validation, and clipboard access in src/app.js. Preserve errors on other fields when a user corrects one input.
+- Invalidate stale results and copy feedback after edits. Ignore late clipboard responses for outdated drafts. Preserve manual selection when copying fails.
+- Confirm before replacing user input with sample data. Keep labels and error hints associated with controls and verify keyboard focus after submission.
+- Test LaTeX comments, escaped percentages, and plain-text percentages separately. Keep general keywords out of scoring and distinguish unavailable scores from zero.
+- Build email paragraphs from structured values. Avoid search-and-replace on text containing user input.
+- Add regression tests for logic fixes. For UI changes, check narrow and wide layouts, long keywords, sample loading, reset, and both clipboard outcomes in a browser.
+- Keep .github/workflows/ci.yml aligned with the local test command. CI uses Node.js 24 and runs the unit suite on pushes and pull requests to main. Browser checks are separate.
