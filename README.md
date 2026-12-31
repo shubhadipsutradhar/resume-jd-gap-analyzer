@@ -4,7 +4,7 @@ Built for the GeeksforGeeks x OpenAI Build with Codex 1-Month Challenge.
 
 Compare a resume with a job description (JD), review skills missing from the resume text, and draft a cold email using shared skills. The app processes text in browser memory. It requires no account, backend, or API key.
 
-**Live demo** — `<LIVE_DEMO_URL>` (pending deployment)
+[Open the live demo](https://shubhadipsutradhar.github.io/resume-jd-gap-analyzer/)
 
 ## Features
 
@@ -41,5 +41,7 @@ node --test
 | 4. Test | Check pure functions with synthetic inputs and exercise browser interactions. |
 | 5. Review | Fix parsing, accessibility, layout, and clipboard issues and add regression tests. |
 | 6. Document | Record setup instructions, scoring limits, and contributor guidance. |
-| 7. Automate | Run the test suite on GitHub with each push to main and pull request into main. |
-| 8. Deploy | Pending. Publish the static app, verify the sample workflow, and replace the demo placeholder. |
+| 7. Ship | Publish the app on GitHub Pages and check the public URL. |
+| 8. Automate | Run the test suite on pushes to main and pull requests targeting main. |
+
+[Read the Codex evidence pack](docs/codex-evidence-pack.md)
