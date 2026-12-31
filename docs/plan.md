@@ -69,7 +69,7 @@ Omit the entire middle sentence when there are no matches, including when covera
 
 ## Unit test plan
 
-Use one test per row in tests/parser.test.js, tests/analyzer.test.js or tests/drafter.test.js according to the module column. Run with `node --test`. All examples are synthetic.
+Use tests/core.test.js for all three modules. Run with `node --test`. All examples are synthetic.
 
 | ID | Module | Input and expected result |
 | --- | --- | --- |
@@ -96,3 +96,13 @@ Use one test per row in tests/parser.test.js, tests/analyzer.test.js or tests/dr
 ## Manual acceptance check
 
 Paste “Built a demo with JS and Git” and “JavaScript, SQL and Git”. Expect JavaScript and Git in both, SQL missing, 67% coverage and a draft mentioning only JavaScript and Git as skills. Edit and copy the draft, then test denied clipboard access. Verify blank-field feedback, literal markup rendering, stale-result clearing and reset. Confirm that analysis creates no network requests or persistent browser data.
+
+## Implementation additions
+
+src/app.js owns the DOM and clipboard. The following exports extend the original contracts.
+
+- Parser `stripLatex(text: string): string` removes common LaTeX commands while keeping visible arguments. This is a best-effort text filter without macro expansion.
+- Parser `tokenize(text: string): string[]` produces lowercase tokens. `filterStopWords(tokens: readonly string[]): string[]` removes common English function words. `skillMentions(text: string): string[]` keeps repeated canonical labels. `vocabulary: readonly string[]` lists supported skills.
+- Analyzer `extractKeywords(text: string): string[]` lists up to eight non-stop words by frequency, keeping first occurrence order for ties. These are informational.
+- Analyzer `analyze(resume: string, jd: string): ReturnType<typeof analyzeSkills> & { weights: Record<string, number>, earned: number, total: number, score: number | null, keywords: string[] }` adds one point per JD skill mention capped at three per canonical skill. A resume match earns that skill’s full weight. Score is the rounded percentage of points earned or null when total is zero. Review checkboxes do not affect scoring.
+- Drafter `draftEmail(role: string, company: string, matched: readonly string[]): string` adds a subject, paragraph breaks and a signature placeholder.

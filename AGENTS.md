@@ -6,13 +6,13 @@ For the GeeksforGeeks x OpenAI Build with Codex 1-Month Challenge. This browser-
 
 - README.md identifies the project.
 - AGENTS.md gives contributor instructions.
-- docs/plan.md defines MVP behavior, public functions and planned tests.
-- index.html and styles.css will provide the interface and presentation.
-- src/main.js will handle DOM events, rendering and clipboard access.
-- src/parser.js, src/analyzer.js and src/drafter.js will contain pure logic.
-- tests/*.test.js will exercise those modules with synthetic inputs.
+- docs/plan.md defines MVP behavior, public functions and tests.
+- index.html and styles.css provide the interface and presentation.
+- src/app.js handles DOM events, rendering and clipboard access.
+- src/parser.js, src/analyzer.js and src/drafter.js contain pure logic.
+- tests/*.test.js exercise those modules with synthetic inputs.
 
-The interface, source modules and tests are planned. Keep the planning phase documentation-only.
+Serve the folder through a static HTTP server to load browser modules.
 
 ## Commands
 
@@ -20,9 +20,9 @@ Run from the repository root using Node.js 22.7+ with default module detection.
 
 - `node --version` checks the runtime.
 - `node --test` runs all tests using the built-in runner.
-- `node --test tests/parser.test.js` runs the parser suite once created.
+- `node --test tests/core.test.js` runs the core suite.
 
-Use ES modules and node:assert/strict. No packages are required for the planned tests. Check the number of tests discovered before reporting success.
+Use ES modules and node:assert/strict. No packages are required for the tests. Check the number of tests discovered before reporting success.
 
 ## Guardrails
 
@@ -32,3 +32,4 @@ Use ES modules and node:assert/strict. No packages are required for the planned 
 - Keep pasted text in memory only. Avoid logging it. Render user input as plain text.
 - Describe missing skills as absent from the text. Never invent qualifications or automatically send outreach.
 - Update docs/plan.md and the relevant tests when changing a public contract.
+
